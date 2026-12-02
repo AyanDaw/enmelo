@@ -22,7 +22,7 @@ android {
     buildTypes {
         release {
             optimization {
-                enable = true
+                enable = false // Intetionally to keep the app from crashing
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
