@@ -11,8 +11,11 @@ Music · Podcasts · Audiobooks · Lossless
 
 <br>
 
+![Release](https://img.shields.io/github/v/release/AyanDaw/enmelo?include_prereleases&style=for-the-badge)
+![Downloads](https://img.shields.io/github/downloads/AyanDaw/enmelo/total?style=for-the-badge)
+![License](https://img.shields.io/github/license/AyanDaw/enmelo?style=for-the-badge)
+![Last commit](https://img.shields.io/github/last-commit/AyanDaw/enmelo?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![License](https://img.shields.io/badge/license-GPL-blue?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-work_in_progress-orange?style=for-the-badge)
 ![Price](https://img.shields.io/badge/price-free_forever-brightgreen?style=for-the-badge)
 
