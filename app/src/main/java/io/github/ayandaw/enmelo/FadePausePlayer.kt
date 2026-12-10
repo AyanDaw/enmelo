@@ -2,8 +2,8 @@ package io.github.ayandaw.enmelo
 
 import android.os.Handler
 import androidx.annotation.OptIn
-import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.ForwardingPlayer
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 
 @OptIn(UnstableApi::class)
@@ -25,6 +25,11 @@ class FadePausePlayer(private val exo: ExoPlayer) : ForwardingPlayer(exo) {
             }
         }
     }
+
+    // While the sound fades out, tell everyone (app, notification) that we are already paused,
+    // so the buttons don't flip back and forth.
+    override fun getPlayWhenReady(): Boolean = !fading && super.getPlayWhenReady()
+    override fun isPlaying(): Boolean = !fading && super.isPlaying()
 
     override fun pause() {
         if (!exo.isPlaying) { exo.pause(); return }

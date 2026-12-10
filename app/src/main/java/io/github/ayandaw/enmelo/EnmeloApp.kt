@@ -30,6 +30,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -93,6 +94,15 @@ fun EnmeloApp(accentKey: String, onAccentChange: (String) -> Unit, modifier: Mod
         val view = LocalView.current
         val prefs = remember { context.getSharedPreferences("enmelo", Context.MODE_PRIVATE) }
         val scope = rememberCoroutineScope()
+        var gestures by remember {
+            mutableStateOf(
+                GesturePrefs(
+                    skipEnabled = prefs.getBoolean("skipEnabled", true),
+                    skipSeconds = prefs.getInt("skipSeconds", 10),
+                    boostSpeed = prefs.getFloat("boostSpeed", 2f)
+                )
+            )
+        }
         SideEffect {
             val window = (view.context as Activity).window
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars =
@@ -194,7 +204,7 @@ fun EnmeloApp(accentKey: String, onAccentChange: (String) -> Unit, modifier: Mod
                     enter = slideInVertically(tween(350, easing = FastOutSlowInEasing)) { it } + fadeIn(tween(250)),
                     exit = slideOutVertically(tween(300, easing = FastOutSlowInEasing)) { it } + fadeOut(tween(250))
                 ) {
-                    ExpandedPlayer(c, songs, onClose = { expanded = false }, onQueue = { showQueue = true })
+                    ExpandedPlayer(c, songs, gestures, onClose = { expanded = false }, onQueue = { showQueue = true })
                 }
             }
             controller?.let { c ->
@@ -205,7 +215,18 @@ fun EnmeloApp(accentKey: String, onAccentChange: (String) -> Unit, modifier: Mod
                 enter = slideInVertically(tween(350, easing = FastOutSlowInEasing)) { it } + fadeIn(tween(250)),
                 exit = slideOutVertically(tween(300, easing = FastOutSlowInEasing)) { it } + fadeOut(tween(250))
             ) {
-                SettingsScreen(accentKey, onAccentChange) { showSettings = false }
+                SettingsScreen(
+                    accentKey, onAccentChange,
+                    gestures = gestures,
+                    onGesturesChange = {
+                        gestures = it
+                        prefs.edit()
+                            .putBoolean("skipEnabled", it.skipEnabled)
+                            .putInt("skipSeconds", it.skipSeconds)
+                            .putFloat("boostSpeed", it.boostSpeed)
+                            .apply()
+                    }
+                ) { showSettings = false }
             }
         }
     } else {
