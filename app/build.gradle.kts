@@ -21,6 +21,7 @@ android {
 
     buildTypes {
         release {
+            versionNameSuffix = "release"
             optimization {
                 enable = false // Intetionally to keep the app from crashing
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
