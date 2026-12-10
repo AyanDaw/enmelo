@@ -65,6 +65,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -257,18 +258,18 @@ fun ExpandedPlayer(controller: MediaController, songs: List<Song>, gestures: Ges
                     volumeShown?.let { v ->
                         Box(
                             Modifier
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .background(Color.Black.copy(alpha = 0.55f))
-                                .padding(horizontal = 16.dp, vertical = 10.dp)
+                                .padding(horizontal = 12.dp, vertical = 8.dp)
                         ) {
                             val percent = (v * 100).roundToInt()
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 VolumeIcon(percent)
-                                Spacer(Modifier.width(8.dp))
                                 Text(
                                     "$percent%",
                                     color = Color.White,
                                     modifier = Modifier.width(48.dp),
+                                    textAlign = TextAlign.End,
                                     style = LocalTextStyle.current.copy(fontFeatureSettings = "tnum")
                                 )
                             }
