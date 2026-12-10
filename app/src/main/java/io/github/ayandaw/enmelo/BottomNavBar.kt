@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size // NEW
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -43,11 +44,17 @@ import kotlin.math.roundToInt
 
 data class NavTab(val label: String, val icon: Int)
 
+// NEW: tweak these three to tune the tabs
+private val TabIconSize = 24.dp            // size every icon is drawn at
+private val TabHorizontalPadding = 18.dp   // empty space left and right of the icon
+private val TabVerticalPadding = 10.dp     // empty space above the icon and below the label
+
 @Composable
 fun BottomNavBar(tabs: List<NavTab>, selected: Int, onSelect: (Int) -> Unit) {
     if (tabs.isEmpty()) return
     val lefts = remember(tabs.size) { mutableStateMapOf<Int, Float>() }
     val widths = remember(tabs.size) { mutableStateMapOf<Int, Float>() }
+    val tabWidth = TabIconSize + TabHorizontalPadding * 2 // NEW: same width for every tab
 
 
 
@@ -104,11 +111,22 @@ fun BottomNavBar(tabs: List<NavTab>, selected: Int, onSelect: (Int) -> Unit) {
                             }
                             .clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
                             .tapNoRipple { onSelect(i) }
-                            .padding(horizontal = 18.dp, vertical = 10.dp),
+                            .width(tabWidth)                                // CHANGED: fixed width
+                            .padding(vertical = TabVerticalPadding),        // CHANGED: horizontal now lives in tabWidth
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Icon(painterResource(icon), contentDescription = label, tint = tint)
-                        Text(label, style = MaterialTheme.typography.labelSmall, color = tint)
+                        Icon(
+                            painterResource(icon),
+                            contentDescription = label,
+                            tint = tint,
+                            modifier = Modifier.size(TabIconSize)          // CHANGED: every icon forced to the same size
+                        )
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = tint,
+                            maxLines = 1                                    // CHANGED: never wrap to a 2nd line
+                        )
                     }
                 }
             }
@@ -119,7 +137,8 @@ fun BottomNavBar(tabs: List<NavTab>, selected: Int, onSelect: (Int) -> Unit) {
 private val previewTabs = listOf(
     NavTab("Home", R.drawable.ic_home),
     NavTab("Library", R.drawable.ic_library),
-    NavTab("Search", R.drawable.ic_search)
+    NavTab("Search", R.drawable.ic_search),
+    NavTab("You", R.drawable.ic_you)
 )
 
 @Preview(showBackground = true, widthDp = 400)
