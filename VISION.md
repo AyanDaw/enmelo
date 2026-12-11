@@ -6,13 +6,15 @@
 
 ### The why, the what, and the rules we build by
 
-![Status](https://img.shields.io/badge/status-draft_0.2-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-draft_0.3-orange?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/platform-Android_first-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![License](https://img.shields.io/badge/license-GPL-blue?style=for-the-badge)
 
 </div>
 
 > 📝 Items marked **[PROPOSED]** are suggestions the project owner has not yet confirmed. Everything else comes from the owner's own decisions.
+
+> 📌 This file is the single home for Enmelo's principles, scope decisions and open questions. The [README](README.md) links here instead of repeating them, so change them only in this file.
 
 ---
 
@@ -27,8 +29,9 @@
 7. [First Release (v0.1)](#-first-release-v01)
 8. [v1 Scope](#-v1-scope)
 9. [Pace and Ownership](#-pace-and-ownership)
-10. [Open Questions](#-open-questions)
-11. [Related Projects](#-related-projects)
+10. [Decisions Made](#-decisions-made)
+11. [Open Questions](#-open-questions)
+12. [Related Projects](#-related-projects)
 
 ---
 
@@ -67,7 +70,7 @@ It is **not** a basic player. The goal is a rare, all-features player that does 
 
 | Priority | Platform | Notes |
 |:-:|---|---|
-| 1 | 🤖 **Android** | Primary focus, native |
+| 1 | 🤖 **Android** | Primary focus, native. Kotlin + Jetpack Compose, Media3 for playback, Android 8.0+ (minSdk 26) |
 | 2 | 💻 **Windows / PC** | Lightweight, with a UI that feels psychologically familiar to the Android one |
 | 3 | 📺 **Smart Android TVs (LG)** and other music-playing devices | |
 
@@ -103,15 +106,17 @@ The first prototype only has to **make it run**: play the audio files stored on 
 
 **[PROPOSED]** v0.1 done means:
 
-- [ ] The app opens and lists audio files from the phone
-- [ ] Tapping a track plays it, with play/pause/seek
-- [ ] Playback continues with the screen off
+- [x] The app opens and lists audio files from the phone
+- [x] Tapping a track plays it, with play/pause/seek
+- [x] Playback continues with the screen off
+
+> All three now work in the prototype.
 
 ---
 
 ## 📦 v1 Scope
 
-Decided 2026-11-13. These ten features make up v1. Everything else is on the roadmap in the README and comes later.
+Decided 2026-11-13. These ten features make up v1. Everything else is on the roadmap in the README and comes later. Progress on each one is tracked in the [README](README.md#-version-1-progress).
 
 | # | Feature | Decision |
 |:-:|---|---|
@@ -120,9 +125,9 @@ Decided 2026-11-13. These ten features make up v1. Everything else is on the roa
 | 3 | 📚 **My library** | Tabs for playlists, albums, artists, podcasts, audiobooks (layout not designed yet). Albums with several artists are split so every artist gets credit, even when tags are messy. Albums live inside the artist page |
 | 4 | 💎 **Lossless audio** | FLAC and WAV support, a lossless flag like Apple Music's, and "info for nerds" (bitrate, format, other file details, MusicBee-style) in the 3-dot menu |
 | 5 | 🖤 **Modern minimalist UI** | Clean and fast |
-| 6 | 🌗 **True black and white themes** | Real black for OLED, not grayish. Custom themes and templates come later |
+| 6 | 🌗 **True black and white themes** | Real black for OLED, not grayish, plus an accent colour (the phone's colour by default, or a custom one). Custom themes and templates come later |
 | 7 | ❤️ **Favourites** | One tap to favourite a song |
-| 8 | ⏯️ **Pick up where you left** | Music, podcasts and audiobooks resume from the last position, not from the start |
+| 8 | ⏯️ **Pick up where you left** | Music, podcasts and audiobooks resume from the last position, not from the start. For now, songs resume from the start of the last song; audiobooks will later resume 10 seconds before where they stopped |
 | 9 | 😴 **Sleep timer** | A normal timer in v1. Sensing sleep through a smartwatch or phone usage is an experiment for later |
 | 10 | 🔀 **Real randomizer** | "Previous" goes back to the song that actually played before. No song repeats within one round |
 
@@ -134,12 +139,22 @@ There is no deadline. Enmelo is built as time allows around studies and may be a
 
 ---
 
+## ✅ Decisions Made
+
+| Date | Decision |
+|---|---|
+| 2026-11-05 | Name: **Enmelo** |
+| 2026-11-11 | License: **GPL** for the app (exact version still open, see below) |
+| 2026-11-13 | v1 scope: the ten features above |
+| 2026-11-20 | Stack: native Android in **Kotlin** with **Jetpack Compose**, minSdk 26. Package `io.github.ayandaw.enmelo` |
+
+---
+
 ## ❓ Open Questions
 
-- [ ] Android language: Kotlin or Java (undecided)
 - [ ] Library tab layout and overall UI design
 - [ ] How far XML-style UI regeneration can go on Android
-- [ ] Domain and handle availability for the name "Enmelo" (no clash found on web search; the owner must verify GitHub, handles, and domains directly)
+- [ ] Domain and social handle availability for "Enmelo" (the GitHub repo `AyanDaw/enmelo` exists; domains and handles still need a direct check)
 - [ ] License version: GPL-3.0-only or GPL-3.0-or-later?
 
 ---
