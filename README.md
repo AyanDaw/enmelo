@@ -15,11 +15,16 @@ Music · Podcasts · Audiobooks · Lossless
 ![Downloads](https://img.shields.io/github/downloads/AyanDaw/enmelo/total?style=for-the-badge)
 ![License](https://img.shields.io/github/license/AyanDaw/enmelo?style=for-the-badge)
 ![Last commit](https://img.shields.io/github/last-commit/AyanDaw/enmelo?style=for-the-badge)
-![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Status](https://img.shields.io/badge/status-work_in_progress-orange?style=for-the-badge)
+![Platform](https://img.shields.io/badge/platform-Android_8.0+-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Status](https://img.shields.io/badge/status-working_prototype-orange?style=for-the-badge)
 ![Price](https://img.shields.io/badge/price-free_forever-brightgreen?style=for-the-badge)
 
-> 📸 *Screenshots coming soon*
+> 📸 *Screenshots*
+
+| Library | Expanded player | Settings |
+|:-:|:-:|:-:|
+| <img src="docs/screenshots/library.png" width="200"> | <img src="docs/screenshots/expanded.png" width="200"> | <img src="docs/screenshots/settings.png" width="200"> |
 
 </div>
 
@@ -29,28 +34,18 @@ Music · Podcasts · Audiobooks · Lossless
 
 1. [Why Enmelo](#-why-enmelo)
 2. [What Makes It Different](#-what-makes-it-different)
-3. [Version 1 Features](#-version-1-features)
-   - [Queue](#1-queue)
-   - [Playlists](#2-playlists)
-   - [My Library](#3-my-library)
-   - [Lossless Audio](#4-lossless-audio)
-   - [Modern Minimalist UI](#5-modern-minimalist-ui)
-   - [Themes](#6-true-black-and-white-themes)
-   - [Favourites](#7-favourites)
-   - [Pick Up Where You Left](#8-pick-up-where-you-left)
-   - [Sleep Timer](#9-sleep-timer)
-   - [Real Randomizer](#10-real-randomizer)
-4. [Planned Later](#-planned-later)
-   - [Playback and smart features](#-playback-and-smart-features)
-   - [Library and content](#-library-and-content)
-   - [Look and feel](#-look-and-feel)
-   - [Connected features](#-connected-features)
-5. [Design Principles](#-design-principles)
+3. [Already Working](#-already-working)
+4. [Version 1 Progress](#-version-1-progress)
+5. [Planned Later](#-planned-later)
 6. [Servers and Encore](#-servers-and-encore)
 7. [Platforms](#-platforms)
 8. [Project Status](#-project-status)
-9. [FAQ](#-faq)
-10. [License](#-license)
+9. [Requirements](#-requirements)
+10. [Building from Source](#-building-from-source)
+11. [Contributing](#-contributing)
+12. [FAQ](#-faq)
+13. [Credits](#-credits)
+14. [License](#-license)
 
 ---
 
@@ -80,82 +75,66 @@ Enmelo is not meant to be another basic player. These are the ideas it is built 
 
 ---
 
-## 🚀 Version 1 Features
+## ✅ Already Working
 
-The first release does one thing well: **a player that runs great and feels right.**
+The prototype plays the music on your phone. This is what you can do today:
 
-| # | Feature | What you get |
-|:-:|---|---|
-| 1 | 🎵 **Queue** | Play next · add to end · add before/after a song · reorder · remove |
-| 2 | 📂 **Playlists** | Create, rename, delete · one song in many playlists · load into queue |
-| 3 | 📚 **My Library** | Tabs for playlists, albums, artists, podcasts, audiobooks |
-| 4 | 💎 **Lossless Audio** | FLAC / WAV support · lossless flag · info for nerds |
-| 5 | 🖤 **Modern Minimalist UI** | Clean, uncluttered, smooth on every phone |
-| 6 | 🌗 **True Black & White Themes** | Real black for OLED, not grayish |
-| 7 | ❤️ **Favourites** | One tap to favourite any song |
-| 8 | ⏯️ **Pick Up Where You Left** | Music, podcasts and audiobooks resume exactly where you stopped |
-| 9 | 😴 **Sleep Timer** | Stop playback when you want |
-| 10 | 🔀 **Real Randomizer** | Honest shuffle with no repeats |
+<details>
+<summary><b>🎵 Playback</b></summary>
 
-### 1. Queue
+- Lists every song on the phone, with album art
+- Keeps playing with the screen off, with controls in the notification
+- Pausing fades the sound out over half a second instead of cutting it
+- Play modes: in order, shuffle, repeat one. Tap to cycle, or long-press for a menu and slide to pick
+- Queue sheet shows what plays next; tap a song to jump to it
+- Remembers the last song and shows it in the mini player when you reopen the app
 
-The **queue** is what is playing right now.
+</details>
 
-- Play next
-- Add to the end of the queue
-- Add before or after a chosen song
-- Reorder and remove songs
+<details>
+<summary><b>👆 Gestures on the album art</b></summary>
 
-The queue is separate from playlists. You can load any playlist into the queue at any time.
+| Gesture | What it does |
+|---|---|
+| Double-tap left or right edge | Skip back or forward (5, 10 or 30 seconds (Editable in Settings)) |
+| Keep tapping after a skip | Keeps skipping, with the running total shown on the slider |
+| Hold | Plays faster (or slower) until you let go, from 0.10× to 2.00× |
+| Swipe up or down | Changes the volume, with an on-screen level |
+| Swipe left or right | Next or previous song |
 
-### 2. Playlists
+</details>
 
-A **playlist** is a saved set of songs.
+<details>
+<summary><b>🖼️ Interface</b></summary>
 
-- Create, rename and delete playlists
-- Add one song to several playlists
-- Load a playlist into the queue
+- Floating mini player and floating tab bar.
+- Pull the mini player down to dismiss it and stop the song.
+- Full-screen player with a blurred album-art background
+- Accent colour: your phone's colour, or one of four presets
+- Settings for the skip and speed gestures
 
-### 3. My Library
+</details>
 
-Everything you own, organised as tabs: **Playlists · Albums · Artists · Podcasts · Audiobooks**, with more tabs to come.
+---
 
-- **Smart artist handling:** albums with several artists are split correctly, so every artist gets credit and nobody is mixed up. Your files keep their old naming; Enmelo reads it better.
-- Albums live inside their artist's page.
-- The exact tab layout is still being designed.
+## 🚀 Version 1 Progress (0.x.x)
 
-### 4. Lossless Audio
+The first release does one thing well: **a player that runs great and feels right.** The full decisions behind each feature are in [VISION.md](VISION.md#-v1-scope).
 
-- Plays high-quality formats like **FLAC and WAV**
-- A small **lossless flag**, like Apple Music's, shows when a high-quality file is playing
-- **Info for nerds** lives in the 3-dot menu: bitrate, format and other file details, in the style of MusicBee
+✅ done · 🔨 in progress · 📅 not started
 
-### 5. Modern Minimalist UI
-
-Clean, modern and uncluttered, and built to stay smooth on every phone. Speed comes first: no heavy effects that cause lag.
-
-### 6. True Black and White Themes
-
-- **White** and **Black** themes
-- The black theme is real black, not grayish, so OLED screens actually turn their pixels off
-- Custom themes and templates come later
-
-### 7. Favourites
-
-One tap to favourite any song.
-
-### 8. Pick Up Where You Left
-
-Close the app any time and come back days later. Music, podcasts and audiobooks resume from where you stopped, not from the beginning.
-
-### 9. Sleep Timer
-
-A normal timer in v1. A smarter version that senses sleep through a smartwatch or phone usage is planned as an experiment.
-
-### 10. Real Randomizer
-
-- Pressing **previous** goes back to the song that actually played before, not a new random one
-- **No repeats** in one round: every song plays once before any plays again
+| # | Feature | What you get | Status |
+|:-:|---|---|:-:|
+| 1 | 🎵 **Queue** | Play next · add to end · add before/after a song · reorder · remove | 🔨 viewing and jumping work |
+| 2 | 📂 **Playlists** | Create, rename, delete · one song in many playlists · load into queue | 📅 |
+| 3 | 📚 **My Library** | Tabs for playlists, albums, artists, podcasts, audiobooks, with smart multi-artist handling | 🔨 a song list for now |
+| 4 | 💎 **Lossless Audio** | FLAC / WAV support · lossless flag · info for nerds | 📅 |
+| 5 | 🖤 **Modern Minimalist UI** | Clean, uncluttered, smooth on every phone | 🔨 |
+| 6 | 🌗 **True Black & White Themes** | Real black for OLED, not grayish | ✅ follows the phone's screen type |
+| 7 | ❤️ **Favourites** | Double tap to favourite any song | 📅 |
+| 8 | ⏯️ **Pick Up Where You Left** | Music, podcasts and audiobooks resume exactly where you stopped | 🔨 remembers the song, restarts it (for songs, for audio books it resumes) |
+| 9 | 😴 **Sleep Timer** | Stop playback when you want | 📅 |
+| 10 | 🔀 **Real Randomizer** | Honest shuffle with no repeats | 🔨 basic shuffle only |
 
 ---
 
@@ -163,17 +142,21 @@ A normal timer in v1. A smarter version that senses sleep through a smartwatch o
 
 These are on the roadmap, not in v1. Nothing here is a promise of order or date.
 
-### 🧠 Playback and smart features
+<details>
+<summary><b>🧠 Playback and smart features</b></summary>
 
 - [ ] Auto playlist mixer, auto playlist continue, and a notification when a playlist ends
 - [ ] Auto DJ, smart DJ and similarity-based suggestions
 - [ ] Lyrics and karaoke mode
-- [ ] Mood and genre tags, with auto playlists like *Moody Monday* and *Freaky Friday*
+- [ ] Mood and genre tags, with auto playlist-ing like *Moody Monday* and *Freaky Friday*
 - [ ] Noise detection through the microphone
 - [ ] 200% volume boost, speaker-count channel suggestions, long-listening hearing warnings
 - [ ] Equaliser with animated bars and decibel meters
 
-### 📚 Library and content
+</details>
+
+<details>
+<summary><b>📚 Library and content</b></summary>
 
 - [ ] "Newly added" and "Recently fixed" views
 - [ ] Collections, lofi, BGM, series, and a possible book reader
@@ -181,7 +164,10 @@ These are on the roadmap, not in v1. Nothing here is a promise of order or date.
 - [ ] Folder disabling, artist data collection, audio device switching
 - [ ] Local data collection for better suggestions, with easy export and import
 
-### 🎨 Look and feel
+</details>
+
+<details>
+<summary><b>🎨 Look and feel</b></summary>
 
 - [ ] **Origin Island:** a Dynamic Island style control. It uses the phone's native API when there is one, or lets you place it over your camera cutout when there isn't. Colours included
 - [ ] AOD style modes (drive mode, focus calendar mode). They also work on IPS screens, shown as an AOD-like view
@@ -190,28 +176,22 @@ These are on the roadmap, not in v1. Nothing here is a promise of order or date.
 - [ ] Custom themes and templates
 - [ ] Character themes: Radha Krishna, Iron Man, Spider-Man and anime favourites
 
-### 🔗 Connected features
+</details>
 
-- [ ] **Multi-Share:** everyone listens in sync, like watch-together on anime sites
+<details>
+<summary><b>🔗 Connected features</b></summary>
+
+- [ ] **Multi-Share:** everyone listens in sync, like watch-together on some anime sites
 - [ ] Encore server integration: local universal account, direct wishes, reports and praise
 - [ ] Jellyfin plugin, and other servers through plugins
 
----
-
-## 🧭 Design Principles
-
-1. **Speed over spectacle.** If a feature makes the app laggy, it gets simplified or made optional.
-2. **Lightweight core, plugins for the rest.** Servers like Encore and Jellyfin are plugins, and each works a little differently.
-3. **Modular by design.** Features can grow without weighing down the core.
-4. **Customisable UI.** The idea is for the interface to be regenerated from XML-like template files. This is an idea, not a finished design.
-5. **Same feel everywhere.** PC and TV versions are meant to be lightweight and feel like the phone app.
-6. **Free and open.** No closed, paywalled or ad-supported forks.
+</details>
 
 ---
 
 ## 🏠 Servers and Encore
 
-Enmelo can work on its own with the music on your phone. It can also connect to a server:
+Enmelo works on its own with the music on your phone. It can also connect to a server:
 
 - **Encore:** a self-hosted, open-source library server. Enmelo can pull your library from it, send music files to it, and use it for wishes and reports.
 - **Jellyfin:** planned as a plugin.
@@ -236,9 +216,39 @@ Features that land on one platform are meant to reach the rest.
 
 ## 🛠️ Project Status
 
-- Enmelo is in the **early planning stage**. The first goal is a prototype that simply plays audio from the phone, with the interface built after that.
-- It is a native Android app. The language (Java or Kotlin) is not decided yet.
+- A **working prototype** plays the music on your phone. Work is now on the [v1 features](#-version-1-progress).
+- It is a native Android app written in **Kotlin** with **Jetpack Compose**, using **Media3** for playback.
 - It is built by one student in the time left around studies, so there is **no deadline**. It may be a very long project.
+- The principles every change follows are in [VISION.md](VISION.md#-principles).
+
+---
+
+## 📋 Requirements
+
+- Android **8.0 (Oreo)** or newer
+- Permission to read audio files on the phone (asked on first launch)
+
+---
+
+## 🔧 Building from Source
+
+1. Install a recent version of [Android Studio](https://developer.android.com/studio).
+2. Clone the repository:
+   ```bash
+   git clone https://github.com/AyanDaw/enmelo.git
+   ```
+3. Open the `enmelo` folder in Android Studio and let Gradle sync.
+4. Run it on a phone or emulator that has some music on it.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome. Before you start:
+
+1. Read [VISION.md](VISION.md) to see what Enmelo is, and what it is not.
+2. Open an issue, or pick an existing one.
+3. Work on a branch for that issue. `main` is protected, so every change goes in through a pull request.
 
 ---
 
@@ -261,6 +271,17 @@ Not decided yet.
 
 **Why is the black theme so black?**
 On OLED screens, true black switches pixels off, which looks better and saves battery.
+
+---
+
+## 🙏 Credits
+
+Screenshots show the song **"Cradles" by Sub Urban**, released by
+[NoCopyrightSounds (NCS)](https://www.youtube.com/watch?v=Hn4sfC2PbhI),
+for illustration only. No audio is included in this repository.
+The song title and album art belong to their respective owners.
+If you are a rights holder and want them removed, please
+[open an issue](https://github.com/AyanDaw/enmelo/issues).
 
 ---
 
