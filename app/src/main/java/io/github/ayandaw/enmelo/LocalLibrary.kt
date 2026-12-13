@@ -5,7 +5,7 @@ import android.content.Context
 import android.provider.MediaStore
 import android.util.Log
 
-fun loadSongs(context: Context): List<Song> {
+fun loadSongs(context: Context, skipped: Set<String> = emptySet()): List<Song> {
     val songs = mutableListOf<Song>()
     val collection = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
 
@@ -14,7 +14,8 @@ fun loadSongs(context: Context): List<Song> {
         MediaStore.Audio.Media.TITLE,
         MediaStore.Audio.Media.ARTIST,
         MediaStore.Audio.Media.ALBUM,
-        MediaStore.Audio.Media.DURATION
+        MediaStore.Audio.Media.DURATION,
+        MediaStore.Audio.Media.DATA                  // new: full file path
     )
     val selection = "${MediaStore.Audio.Media.IS_MUSIC} != 0"
     val sortOrder = "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC"
@@ -25,8 +26,15 @@ fun loadSongs(context: Context): List<Song> {
         val artistCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
         val albumCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM)
         val durationCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
+        val dataCol = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATA)
 
         while (cursor.moveToNext()) {
+            val path = cursor.getString(dataCol) ?: ""
+            val folder = path.substringBeforeLast('/')
+            if (folder in skipped) {
+                continue
+            }
+
             val id = cursor.getLong(idCol)
             songs += Song(
                 id = id,
@@ -41,7 +49,6 @@ fun loadSongs(context: Context): List<Song> {
 
     return songs
 }
-
 fun debugFolders(context: Context) {
     val projection = arrayOf(MediaStore.Audio.Media.DATA)
     val selection = "${MediaStore.Audio.Media.IS_MUSIC} != 0"
