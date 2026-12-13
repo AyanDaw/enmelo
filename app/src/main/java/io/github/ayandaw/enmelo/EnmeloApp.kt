@@ -90,6 +90,7 @@ fun EnmeloApp(accentKey: String, onAccentChange: (String) -> Unit, modifier: Mod
         var showQueue by rememberSaveable { mutableStateOf(false) }
         var controller by remember { mutableStateOf<MediaController?>(null) }
         var showSettings by rememberSaveable { mutableStateOf(false) }
+        var showFolders by rememberSaveable { mutableStateOf(false) }
         var isScanning by remember { mutableStateOf(false) }
         val darkTheme = isSystemInDarkTheme()
         val view = LocalView.current
@@ -236,8 +237,18 @@ fun EnmeloApp(accentKey: String, onAccentChange: (String) -> Unit, modifier: Mod
                     },
                     isScanning = isScanning,
                     onScan = scanLibrary,
-                    onOpenFolders = { }
+                    onOpenFolders = {showFolders = true}
                 ) { showSettings = false }
+            }
+            AnimatedVisibility(
+                visible = showFolders,
+                enter = slideInVertically(tween(350, easing = FastOutSlowInEasing)) { it } + fadeIn(tween(250)),
+                exit = slideOutVertically(tween(300, easing = FastOutSlowInEasing)) { it } + fadeOut(tween(250))
+            ) {
+                FolderSkipScreen(
+                    onClose = { showFolders = false },
+                    onSave = { showFolders = false; scanLibrary() }
+                )
             }
         }
     } else {
