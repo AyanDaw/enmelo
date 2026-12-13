@@ -1,5 +1,6 @@
 package io.github.ayandaw.enmelo
 
+import android.R
 import android.content.ContentUris
 import android.content.Context
 import android.provider.MediaStore
@@ -63,4 +64,16 @@ fun loadFolders(context: Context): List<String> {
         }
     }
     return folders.sorted()
+}
+
+fun loadSkipped(context: Context): Set<String>{
+    //    Reads the string set "skippedFolders", or an empty set if there's none
+    val prefs = context.getSharedPreferences("enmelo", Context.MODE_PRIVATE)
+    return prefs.getStringSet("skippedFolders", null)?.toSet() ?: emptySet()
+}
+
+fun saveSkipped(context: Context, folders: Set<String>){
+    // Saves the ticked folders so loadSkipped can read them later
+    val prefs = context.getSharedPreferences("enmelo", Context.MODE_PRIVATE)
+    prefs.edit().putStringSet("skippedFolders", folders).apply()
 }
