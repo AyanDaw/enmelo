@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -33,8 +34,13 @@ fun FolderSkipScreen(onClose: () -> Unit, onSave: () -> Unit) {
     var folders by remember { mutableStateOf<List<String>>(emptyList()) }
     var ticked by remember { mutableStateOf(loadSkipped(context)) }   // a working copy
 
-    LaunchedEffect(Unit) {   // runs once, when the screen opens
+    LaunchedEffect(Unit) {
+        val saved = loadSkipped(context)
         folders = withContext(Dispatchers.IO) { loadFolders(context) }
+            .sortedWith(
+                compareBy<String> { it !in saved }                       // 1st rule: skipped on top
+                    .thenBy { it.substringAfterLast('/').lowercase() }   // 2nd rule: by folder name
+            )
     }
     BackHandler(onBack = onClose)   // back gesture = discard
 
@@ -69,6 +75,11 @@ fun FolderSkipScreen(onClose: () -> Unit, onSave: () -> Unit) {
                         }
                         Checkbox(checked = folder in ticked, onCheckedChange = null)   // the row handles taps
                     }
+                    HorizontalDivider(
+                        modifier = Modifier.padding(start = 20.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.outlineVariant
+                    )
                 }
             }
         }
