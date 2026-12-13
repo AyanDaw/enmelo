@@ -42,7 +42,7 @@ fun EnmeloTheme(accent: Color? = null, content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
     val primary = accent ?: phoneAccent() ?: FallbackAccent
     val scheme = if (dark)
-        darkColorScheme(primary = primary, background = Color.Black, surface = Color.Black)
+        darkColorScheme(primary = primary, onPrimary = Color.Black, background = Color.Black, surface = Color.Black)
     else
         lightColorScheme(primary = primary, background = Color.White, surface = Color.White)
     MaterialTheme(colorScheme = scheme, content = content)

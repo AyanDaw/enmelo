@@ -14,9 +14,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## Unreleased
 
+## [v0.2.0] - 2026-12-14
+
+### Added
+
+- Skip folders: choose which music folders stay out of your library ([#3](https://github.com/AyanDaw/enmelo/issues/3))
+- Scan button in Settings to reload the library
+- The library updates by itself when music is added or removed
+
 ### Fixed
 
-- Bottom navigation bar: every tab is now the same width with the same icon size([#1](https://github.com/AyanDaw/enmelo/issues/1))
+- Bottom navigation bar: every tab is now the same width with the same icon size ([#1](https://github.com/AyanDaw/enmelo/issues/1))
+
 
 ## [v0.1.1] - 2026-12-10
 
@@ -35,3 +44,4 @@ The first public release. Earlier builds were never published.
 - Accent colour: the phone's colour or one of four presets
 
 [v0.1.1]: https://github.com/AyanDaw/enmelo/releases/v0.1.1
+[v0.2.0]: https://github.com/AyanDaw/enmelo/releases/v0.2.0

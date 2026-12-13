@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -21,8 +22,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
@@ -42,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -117,6 +123,7 @@ private fun SettingRow(title: String, enabled: Boolean = true, trailing: @Compos
 fun SettingsScreen(
     accentKey: String, onAccentChange: (String) -> Unit,
     gestures: GesturePrefs, onGesturesChange: (GesturePrefs) -> Unit,
+    isScanning: Boolean, onScan: () -> Unit, onOpenFolders: () -> Unit,
     onClose: () -> Unit
 ) {
     BackHandler(onBack = onClose)
@@ -155,7 +162,6 @@ fun SettingsScreen(
                 Switch(
                     checked = gestures.skipEnabled,
                     onCheckedChange = { onGesturesChange(gestures.copy(skipEnabled = it)) },
-                    colors = SwitchDefaults.colors(checkedThumbColor = Color.Black)
                 )
             }
             SettingRow("Skip amount per tap", enabled = gestures.skipEnabled) {
@@ -226,6 +232,34 @@ fun SettingsScreen(
                         }),
                         modifier = Modifier.width(110.dp).padding(start = 12.dp)
                     )
+                }
+            }
+            SectionTitle("Library")
+            Column(   // one rounded card holding both rows
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 5.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.08f))
+            ) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Scan songs", Modifier.weight(1f))   // weight pushes the rest right
+                    if (isScanning) {
+                        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                        Spacer(Modifier.width(12.dp))
+                    }
+                    Button(onClick = onScan, enabled = !isScanning) { Text("Scan") }
+                }
+                HorizontalDivider(Modifier.padding(horizontal = 16.dp), thickness = 0.5.dp)
+                Row(
+                    Modifier.fillMaxWidth().tapNoRipple { onOpenFolders() }.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Select folders to skip", Modifier.weight(1f))
+                    Icon(painterResource(R.drawable.ic_moveforward), contentDescription = null)
                 }
             }
         }
