@@ -5,7 +5,11 @@ import android.app.Activity
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import android.database.ContentObserver
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -169,9 +173,42 @@ fun EnmeloApp(accentKey: String, onAccentChange: (String) -> Unit, modifier: Mod
             scope.launch {                       // run without freezing the screen
                 isScanning = true
                 songs = withContext(Dispatchers.IO) { loadSongs(context, loadSkipped(context)) }
+                controller?.let { c ->
+                    val keep = songs.map { it.id.toString() }.toSet()
+                    val current = c.currentMediaItem?.mediaId
+                    if (current != null && current !in keep) {
+                        c.pause()
+                        delay(600)                       // let your 500 ms fade finish
+                    }
+                    for (i in c.mediaItemCount - 1 downTo 0) {
+                        if (c.getMediaItemAt(i).mediaId !in keep) c.removeMediaItem(i)
+                    }
+                }
                 delay(500)                       // so the spinner is visible
                 isScanning = false
             }
+        }
+        // Counts how many times Android has reported a media change
+        var mediaChanges by remember { mutableIntStateOf(0) }
+
+        // Listen while this screen exists
+        DisposableEffect(Unit) {
+            val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+                override fun onChange(selfChange: Boolean) {
+                    mediaChanges++
+                }
+            }
+            context.contentResolver.registerContentObserver(
+                MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, true, observer
+            )
+            onDispose { context.contentResolver.unregisterContentObserver(observer) }
+        }
+
+        // Scan once things have been quiet for a second
+        LaunchedEffect(mediaChanges) {
+            if (mediaChanges == 0) return@LaunchedEffect   // nothing has changed yet
+            delay(1000)
+            scanLibrary()
         }
 
         Box(modifier = modifier.fillMaxSize()) {

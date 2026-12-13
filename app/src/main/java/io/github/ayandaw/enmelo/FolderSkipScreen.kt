@@ -54,7 +54,8 @@ fun FolderSkipScreen(onClose: () -> Unit, onSave: () -> Unit) {
                 Text(
                     "✓",
                     Modifier.tapNoRipple {
-                        saveSkipped(context, ticked)
+                        val kept = if (folders.isEmpty()) ticked else ticked intersect folders.toSet()
+                        saveSkipped(context, kept)
                         onSave()
                     }.padding(12.dp),
                     style = MaterialTheme.typography.titleLarge
