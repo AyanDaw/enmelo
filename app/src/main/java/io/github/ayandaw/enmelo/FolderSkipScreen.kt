@@ -20,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,7 +33,7 @@ import kotlinx.coroutines.withContext
 fun FolderSkipScreen(onClose: () -> Unit, onSave: () -> Unit) {
     val context = LocalContext.current
     var folders by remember { mutableStateOf<List<String>>(emptyList()) }
-    var ticked by remember { mutableStateOf(loadSkipped(context)) }   // a working copy
+    var ticked by rememberSaveable { mutableStateOf(loadSkipped(context)) }   // a working copy
 
     LaunchedEffect(Unit) {
         val saved = loadSkipped(context)
