@@ -112,7 +112,6 @@ fun EnmeloApp(accentKey: String, onAccentChange: (String) -> Unit, modifier: Mod
 
         LaunchedEffect(Unit) {
             songs = withContext(Dispatchers.IO) {
-                debugFolders(context)
                 loadSongs(context)
             }
         }

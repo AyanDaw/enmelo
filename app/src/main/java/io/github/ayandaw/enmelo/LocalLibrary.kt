@@ -49,19 +49,18 @@ fun loadSongs(context: Context, skipped: Set<String> = emptySet()): List<Song> {
 
     return songs
 }
-fun debugFolders(context: Context) {
+fun loadFolders(context: Context): List<String> {
     val projection = arrayOf(MediaStore.Audio.Media.DATA)
     val selection = "${MediaStore.Audio.Media.IS_MUSIC} != 0"
-    val counts = mutableMapOf<String, Int>()
+    val folders = mutableSetOf<String>()
     context.contentResolver.query(
         MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, projection, selection, null, null
     )?.use { c ->
         val col = c.getColumnIndexOrThrow(MediaStore.Audio.Media.DATA)
         while (c.moveToNext()) {
-            val folder = c.getString(col)?.substringBeforeLast('/') ?: "?"
-            counts[folder] = (counts[folder] ?: 0) + 1
+            val folder = c.getString(col)?.substringBeforeLast('/') ?: continue
+            folders.add(folder)
         }
     }
-    counts.entries.sortedByDescending { it.value }
-        .forEach { Log.d("EnmeloDebug", "${it.value}  ${it.key}") }
+    return folders.sorted()
 }
