@@ -90,6 +90,7 @@ fun EnmeloApp(accentKey: String, onAccentChange: (String) -> Unit, modifier: Mod
         var showQueue by rememberSaveable { mutableStateOf(false) }
         var controller by remember { mutableStateOf<MediaController?>(null) }
         var showSettings by rememberSaveable { mutableStateOf(false) }
+        var isScanning by remember { mutableStateOf(false) }
         val darkTheme = isSystemInDarkTheme()
         val view = LocalView.current
         val prefs = remember { context.getSharedPreferences("enmelo", Context.MODE_PRIVATE) }
@@ -163,6 +164,14 @@ fun EnmeloApp(accentKey: String, onAccentChange: (String) -> Unit, modifier: Mod
                 prefs.edit().remove("lastSongId").apply()
             }
         }
+        val scanLibrary: () -> Unit = {
+            scope.launch {                       // run without freezing the screen
+                isScanning = true
+                songs = withContext(Dispatchers.IO) { loadSongs(context, loadSkipped(context)) }
+                delay(500)                       // so the spinner is visible
+                isScanning = false
+            }
+        }
 
         Box(modifier = modifier.fillMaxSize()) {
             when (tab) {
@@ -224,7 +233,10 @@ fun EnmeloApp(accentKey: String, onAccentChange: (String) -> Unit, modifier: Mod
                             .putInt("skipSeconds", it.skipSeconds)
                             .putFloat("boostSpeed", it.boostSpeed)
                             .apply()
-                    }
+                    },
+                    isScanning = isScanning,
+                    onScan = scanLibrary,
+                    onOpenFolders = { }
                 ) { showSettings = false }
             }
         }
