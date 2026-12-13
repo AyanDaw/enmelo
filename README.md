@@ -82,7 +82,8 @@ The prototype plays the music on your phone. This is what you can do today:
 <details>
 <summary><b>🎵 Playback</b></summary>
 
-- Lists every song on the phone, with album art
+- Lists every song on the phone, with album art, except folders you choose to skip
+- Updates itself when music is added or removed
 - Keeps playing with the screen off, with controls in the notification
 - Pausing fades the sound out over half a second instead of cutting it
 - Play modes: in order, shuffle, repeat one. Tap to cycle, or long-press for a menu and slide to pick
@@ -111,7 +112,7 @@ The prototype plays the music on your phone. This is what you can do today:
 - Pull the mini player down to dismiss it and stop the song.
 - Full-screen player with a blurred album-art background
 - Accent colour: your phone's colour, or one of four presets
-- Settings for the skip and speed gestures
+- Settings for the skip and speed gestures, folder skipping and library scan
 
 </details>
 
@@ -161,7 +162,7 @@ These are on the roadmap, not in v1. Nothing here is a promise of order or date.
 - [ ] "Newly added" and "Recently fixed" views
 - [ ] Collections, lofi, BGM, series, and a possible book reader
 - [ ] Duplicate finder with hide and rank
-- [ ] Folder disabling, artist data collection, audio device switching
+- [ ] Artist data collection, audio device switching etc
 - [ ] Local data collection for better suggestions, with easy export and import
 
 </details>
