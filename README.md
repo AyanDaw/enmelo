@@ -275,16 +275,7 @@ On OLED screens, true black switches pixels off, which looks better and saves ba
 
 ---
 
-## 🙏 Credits
-
-Screenshots show the song **"Cradles" by Sub Urban**, released by
-[NoCopyrightSounds (NCS)](https://www.youtube.com/watch?v=Hn4sfC2PbhI),
-for illustration only. No audio is included in this repository.
-The song title and album art belong to their respective owners.
-If you are a rights holder and want them removed, please
-[open an issue](https://github.com/AyanDaw/enmelo/issues).
-
----
+Screenshots show **"Cradles" by Sub Urban** (NCS). Full details are in [CREDITS.md](CREDITS.md).
 
 ## 📜 License
 
